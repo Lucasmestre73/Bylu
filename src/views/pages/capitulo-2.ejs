@@ -1,0 +1,89 @@
+<%- include('../partials/head') %>
+
+<%
+  const wordSearchGrid = typeof grid !== 'undefined' ? grid : [
+    'ESSEMREUQZYJKJN',
+    'GMPANICORASVBMO',
+    'WASGIJHNQHYSQJA',
+    'NOEYRKZUOBYFTRD',
+    'ACBIWONTGIVEUPR',
+    'FFESTAFANTASIAO',
+    'KLPTZBZERIHQWZJ',
+    'TDWZXAVZRIIPTEO',
+    'UVEOYBZLZSJWKJD',
+    'SRRVIQXUXNTRXBS',
+    'IBIGTASTYAPKSJO',
+    'BSDVWARACAHCKJP',
+    'LVPPWGZRVSPYDUM',
+    'GXJWVOLHARSAPQA',
+    'PJQDIFERENTEXXC'
+  ];
+  const wordSearchPuzzle = typeof puzzle !== 'undefined' ? puzzle : [];
+  const wordSearchResult = typeof result !== 'undefined' ? result : null;
+%>
+
+<main class="page-shell">
+  <section
+    class="chapter word-search entrance entrance--content"
+    aria-labelledby="chapter-title"
+    data-word-search
+  >
+    <div class="chapter__header">
+      <p class="hero__eyebrow">Caca-palavras de memorias</p>
+      <h1 id="chapter-title" class="chapter__title">Capitulo 2</h1>
+      <p class="chapter__intro">
+        Use as pistas para encontrar as palavras escondidas na grade.
+      </p>
+    </div>
+
+    <% if (wordSearchResult === 'almost') { %>
+      <p class="word-search__feedback" role="alert">
+        Encontre todas as palavras antes de seguir para o proximo capitulo.
+      </p>
+    <% } %>
+
+    <div class="word-search__board-wrap entrance entrance--button">
+      <div class="word-search__grid" aria-label="Grade do caca-palavras">
+        <% wordSearchGrid.forEach((row, rowIndex) => { %>
+          <% row.split('').forEach((letter, colIndex) => { %>
+            <button
+              class="word-search__cell"
+              type="button"
+              data-row="<%= rowIndex %>"
+              data-col="<%= colIndex %>"
+              aria-label="Letra <%= letter %>, linha <%= rowIndex + 1 %>, coluna <%= colIndex + 1 %>"
+            ><%= letter %></button>
+          <% }) %>
+        <% }) %>
+      </div>
+
+      <aside class="word-search__clues" aria-label="Pistas">
+        <h2 class="word-search__clues-title">Pistas</h2>
+        <ol class="word-search__clue-list">
+          <% wordSearchPuzzle.forEach((item) => { %>
+            <li class="word-search__clue" data-clue="<%= item.word %>">
+              <span><%= item.question %></span>
+            </li>
+          <% }) %>
+        </ol>
+      </aside>
+    </div>
+
+    <form class="word-search__actions" action="/capitulo-2" method="POST">
+      <input type="hidden" name="foundWords" value="">
+      <p class="word-search__status" aria-live="polite">
+        0 de <%= wordSearchPuzzle.length %> palavras encontradas.
+      </p>
+
+      <button class="primary-button memory-card__button" type="submit" disabled>
+        Ir para o capitulo 3
+      </button>
+    </form>
+
+    <script type="application/json" data-word-search-answers>
+      <%- JSON.stringify(wordSearchPuzzle.map((item) => item.word)) %>
+    </script>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

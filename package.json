@@ -1,0 +1,22 @@
+{
+  "name": "nossa-historia",
+  "version": "1.0.0",
+  "description": "Primeira tela do projeto Nossa Historia usando Node.js, Express, EJS e MVC.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js"
+  },
+  "keywords": [
+    "node",
+    "express",
+    "ejs",
+    "mvc"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.19.2"
+  }
+}

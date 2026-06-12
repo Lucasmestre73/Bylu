@@ -1,0 +1,65 @@
+<%- include('../partials/head') %>
+
+<main class="page-shell">
+  <section class="chapter entrance entrance--content" aria-labelledby="chapter-title">
+    <% if (!result) { %>
+      <div class="chapter__header">
+        <p class="hero__eyebrow">Jogo de memórias</p>
+        <h1 id="chapter-title" class="chapter__title">❤️ Capítulo 1</h1>
+        <p class="chapter__intro">
+          Vamos voltar para o dia em que nossa história começou...
+        </p>
+      </div>
+
+      <figure class="memory-photo entrance entrance--image">
+        <img
+          class="memory-photo__image"
+          src="https://i.postimg.cc/gcSJrMDL/Whats-App-Image-2026-06-12-at-17-45-17.jpg"
+          alt="Casal em um momento especial"
+        >
+      </figure>
+
+      <form class="memory-card entrance entrance--button" action="/capitulo-1" method="POST">
+        <label class="memory-card__question" for="answer">
+         Eu estava fantasiado de que no dia que nos conhecemos pessoalmente?
+        </label>
+
+        <input
+          class="memory-card__input"
+          id="answer"
+          name="answer"
+          type="text"
+          placeholder="Digite sua resposta..."
+          autocomplete="off"
+          required
+        >
+
+        <button class="primary-button memory-card__button" type="submit">
+          Confirmar
+        </button>
+      </form>
+    <% } else { %>
+      <article class="result-card entrance entrance--content" aria-labelledby="result-title">
+        <% if (result === 'success') { %>
+          <p class="result-card__icon">❤️</p>
+          <h1 id="result-title" class="result-card__title">Acertou!</h1>
+          <p class="result-card__text">
+            Foi exatamente nesse dia que tudo começou.
+          </p>
+        <% } else { %>
+          <p class="result-card__icon">❤️</p>
+          <h1 id="result-title" class="result-card__title">Quase...</h1>
+          <p class="result-card__text">
+            Eu estava fantasiado de Jigsaw, mas vou deixar passar dessa vez 😅
+          </p>
+        <% } %>
+
+        <a class="primary-button result-card__button" href="/inicio">
+          Continuar
+        </a>
+      </article>
+    <% } %>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

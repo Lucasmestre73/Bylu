@@ -1,0 +1,50 @@
+<%- include('../partials/head') %>
+
+<main class="page-shell">
+  <section
+    class="chapter timeline-game entrance entrance--content"
+    aria-labelledby="chapter-title"
+    data-timeline-game
+  >
+    <div class="chapter__header">
+      <p class="hero__eyebrow">Capitulo 3</p>
+      <h1 id="chapter-title" class="chapter__title">Linha do Tempo</h1>
+      <p class="chapter__intro">
+        Arraste as fotos para organizar nossa historia na ordem dos acontecimentos.
+      </p>
+    </div>
+
+    <div class="timeline-game__track" aria-label="Linha do tempo com 10 posicoes">
+      <% photos.forEach((photo, index) => { %>
+        <div class="timeline-game__slot">
+          <span class="timeline-game__position"><%= index + 1 %></span>
+          <button
+            class="timeline-game__photo"
+            type="button"
+            draggable="true"
+            data-photo-id="<%= photo.id %>"
+            aria-label="Foto da linha do tempo"
+          >
+            <img src="<%= photo.src %>" alt="">
+          </button>
+        </div>
+      <% }) %>
+    </div>
+
+    <div class="timeline-game__actions">
+      <button class="primary-button" type="button" data-timeline-check>
+        Verificar
+      </button>
+
+      <p class="timeline-game__message" aria-live="polite"></p>
+    </div>
+
+    <div class="timeline-game__hearts" aria-hidden="true"></div>
+
+    <script type="application/json" data-timeline-order>
+      <%- JSON.stringify(photos.map((photo) => photo.id)) %>
+    </script>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>
